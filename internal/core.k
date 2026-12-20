@@ -1,0 +1,7 @@
+namespace core;
+
+import std;
+
+fn match_prefix(name: const u8[:], prefix: const u8[:]) -> bool {
+    return starts_with(name, prefix);
+}

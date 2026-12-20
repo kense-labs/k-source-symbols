@@ -1,0 +1,8 @@
+{
+  "scope": "工作区符号索引检索器，按前缀与符号类别（0=全部, 1=fn, 2=struct, 3=const）过滤匹配符号并返回命中数与首匹配行号。",
+  "domain": "查询前缀 × 符号类别过滤共 24 组符号索引查询。",
+  "mutant": [
+    "        let kind_ok = want_kind == 0 || idx.kinds[i] == want_kind;",
+    "        let kind_ok = true;"
+  ]
+}
