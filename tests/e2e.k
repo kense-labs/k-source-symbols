@@ -14,5 +14,8 @@ fn main() {
     let miss = source_symbols::find_symbol(idx, "parse", 3);
     assert(!miss.ok && miss.rc == 2);
     assert(source_symbols::symbols_diagnostic(miss.rc) == "no_matching_symbol");
+    assert(source_symbols::symbols_diagnostic(99) == "unknown_error");
+    let e1 = source_symbols::find_symbol(idx, "", 0);
+    assert(!e1.ok && e1.rc == 1);
     print("E2E OK");
 }
