@@ -1,4 +1,4 @@
-namespace core;
+namespace source_symbols_core;
 
 import std;
 

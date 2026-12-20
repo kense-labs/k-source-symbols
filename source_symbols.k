@@ -1,7 +1,7 @@
 namespace source_symbols;
 
 import std;
-import .internal.core;
+import .internal.source_symbols_core;
 
 struct SymbolIndex {
     count: i64         = 0,
@@ -42,7 +42,7 @@ fn find_symbol(idx: SymbolIndex&, prefix: const u8[:], want_kind: i64) -> QueryR
     var first: i64 = -1;
     for i in 0..idx.count {
         let kind_ok = want_kind == 0 || idx.kinds[i] == want_kind;
-        if kind_ok && core::match_prefix(idx.names[i][..], prefix) {
+        if kind_ok && source_symbols_core::match_prefix(idx.names[i][..], prefix) {
             if first < 0 { first = idx.lines[i]; }
             hits += 1;
         }
