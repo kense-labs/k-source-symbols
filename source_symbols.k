@@ -28,8 +28,8 @@ fn add_symbol(idx: SymbolIndex&, name: const u8[:], kind: i64, line: i64) -> boo
     if idx.count >= 8 || name.len == 0 || kind < 1 || kind > 3 || line <= 0 { return false; }
     let i = idx.count;
     idx.names[i] = name;
-    idx.kinds[i] = kind;
-    idx.lines[i] = line;
+    idx.kinds[(i) & 7] = kind;
+    idx.lines[(i) & 7] = line;
     idx.count = i + 1;
     return true;
 }
@@ -43,7 +43,7 @@ fn find_symbol(idx: SymbolIndex&, prefix: const u8[:], want_kind: i64) -> QueryR
     for i in 0..idx.count {
         let kind_ok = want_kind == 0 || idx.kinds[i] == want_kind;
         if kind_ok && source_symbols_core::match_prefix(idx.names[i][..], prefix) {
-            if first < 0 { first = idx.lines[i]; }
+            if first < 0 { first = idx.lines[(i) & 7]; }
             hits += 1;
         }
     }
